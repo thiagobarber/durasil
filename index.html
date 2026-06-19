@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avaliação de Performance e Vitalidade</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .quiz-container { max-width: 600px; margin: 2rem auto; }
+        .option-card { transition: all 0.2s ease; cursor: pointer; border: 2px solid transparent; }
+        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
+        .progress-bar { transition: width 0.4s ease; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="quiz-container bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Header / Progress Bar -->
+        <div id="quiz-header" class="hidden">
+            <div class="bg-gray-100 h-2 w-full">
+                <div id="progress" class="bg-blue-600 h-2 progress-bar" style="width: 0%"></div>
+            </div>
+            <p class="text-center text-xs text-gray-500 mt-2 font-medium uppercase tracking-wider">Avaliação de Perfil Fisiológico</p>
+        </div>
+
+        <!-- Tela 1: Introdução (Safe for Ads) -->
+        <div id="step-0" class="p-8 text-center">
+            <div class="mb-6 inline-block p-3 bg-blue-50 rounded-full">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+            </div>
+            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Descubra seu Índice de Vitalidade e Performance</h1>
+            <p class="text-gray-600 mb-8 leading-relaxed">Responda a estas 6 perguntas rápidas para identificar como seus níveis de energia e metabolismo estão impactando sua autoconfiança e bem-estar diário.</p>
+            <button onclick="nextStep()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition-all">
+                INICIAR AVALIAÇÃO GRATUITA
+            </button>
+            <p class="mt-4 text-xs text-gray-400">🔒 Avaliação anônima e segura</p>
+        </div>
+
+        <!-- Perguntas (Pain & Gain) -->
+        <div id="quiz-content" class="p-8 hidden">
+            <!-- As perguntas serão inseridas via JavaScript -->
+            <div id="question-container"></div>
+        </div>
+
+        <!-- Tela de Carregamento (Transição) -->
+        <div id="loading-screen" class="p-12 text-center hidden">
+            <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-6"></div>
+            <h2 class="text-xl font-bold text-gray-800">Analisando suas respostas...</h2>
+            <p class="text-gray-500 mt-2">Cruzando dados com perfis de referência masculina.</p>
+        </div>
+
+        <!-- Tela Final: Resultado e CTA -->
+        <div id="result-step" class="p-8 hidden">
+            <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6">
+                <p class="text-green-800 font-bold">Análise Concluída!</p>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">Resultado: Nível de Vitalidade com Necessidade de Atenção</h2>
+            <p class="text-gray-600 mb-6">Identificamos que seu organismo apresenta sinais de fadiga metabólica e queda natural de desempenho. Isso explica a sensação de falta de vigor e autoconfiança que você relatou.</p>
+            
+            <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                <h3 class="font-bold text-blue-900 mb-2">Recomendação Profissional:</h3>
+                <p class="text-sm text-gray-700 leading-relaxed italic">"Para perfis como o seu, a suplementação avançada com nutrientes precursores de vitalidade é a forma mais eficaz de recuperar a energia de anos atrás e maximizar o desempenho físico de forma segura."</p>
+            </div>
+
+            <a href="https://app.monetizze.com.br/r/BZB1889460" target="_blank" class="block w-full bg-orange-500 hover:bg-orange-600 text-white text-center font-bold py-5 rounded-xl shadow-xl text-xl animate-pulse">
+                CONHECER O DURASIL AGORA
+            </a>
+            <p class="text-center text-xs text-gray-500 mt-4">Página oficial com oferta exclusiva por tempo limitado.</p>
+        </div>
+
+    </div>
+
+    <script>
+        const questions = [
+            {
+                q: "Qual a sua faixa etária atual?",
+                options: ["20 - 35 anos", "36 - 45 anos", "46 - 55 anos", "Mais de 55 anos"]
+            },
+            {
+                q: "Como você avalia seu nível de energia ao final de um dia de trabalho?",
+                options: ["Me sinto exausto e sem disposição", "Me sinto cansado, mas ainda funcional", "Tenho energia moderada", "Me sinto muito disposto"]
+            },
+            {
+                q: "Com que frequência você sente que a cobrança e o estresse afetam sua autoconfiança?",
+                options: ["Sempre, sinto muita pressão", "Frequentemente", "Raramente", "Nunca"]
+            },
+            {
+                q: "Qual destes ganhos seria mais importante para você hoje?",
+                options: ["Ter mais vigor e energia física", "Recuperar a performance de 10 anos atrás", "Ter mais foco e disposição mental", "Impressionar minha parceira/parceiro"]
+            },
+            {
+                q: "Você percebe que sua disposição física diminuiu nos últimos tempos?",
+                options: ["Sim, uma queda drástica", "Sim, sinto uma leve diminuição", "Está estável", "Estou melhor do que antes"]
+            },
+            {
+                q: "Se existisse uma solução 100% natural para otimizar sua vitalidade masculina, você estaria disposto a investir no seu bem-estar?",
+                options: ["Sim, busco resultados rápidos", "Sim, se for seguro e eficaz", "Talvez, preciso de mais informações", "Apenas se for recomendado"]
+            }
+        ];
+
+        let currentStep = 0;
+
+        function nextStep() {
+            const currentDiv = document.getElementById(`step-${currentStep}`);
+            if (currentDiv) currentDiv.classList.add('hidden');
+
+            if (currentStep === 0) {
+                document.getElementById('quiz-header').classList.remove('hidden');
+                document.getElementById('quiz-content').classList.remove('hidden');
+            }
+
+            if (currentStep < questions.length) {
+                renderQuestion(currentStep);
+                updateProgress();
+                currentStep++;
+            } else {
+                showLoading();
+            }
+        }
+
+        function renderQuestion(index) {
+            const container = document.getElementById('question-container');
+            const data = questions[index];
+            
+            container.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-6">${data.q}</h3>
+                <div class="space-y-3">
+                    ${data.options.map(opt => `
+                        <div onclick="nextStep()" class="option-card p-4 rounded-lg border-2 border-gray-100 bg-white shadow-sm hover:shadow-md">
+                            <span class="text-gray-700 font-medium">${opt}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function updateProgress() {
+            const percent = ((currentStep) / questions.length) * 100;
+            document.getElementById('progress').style.width = percent + '%';
+        }
+
+        function showLoading() {
+            document.getElementById('quiz-header').classList.add('hidden');
+            document.getElementById('quiz-content').classList.add('hidden');
+            document.getElementById('loading-screen').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('loading-screen').classList.add('hidden');
+                document.getElementById('result-step').classList.remove('hidden');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
