@@ -1,160 +1,460 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Avaliação de Performance e Vitalidade</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-    <style>
-        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
-        .quiz-container { max-width: 600px; margin: 2rem auto; }
-        .option-card { transition: all 0.2s ease; cursor: pointer; border: 2px solid transparent; }
-        .option-card:hover { border-color: #3b82f6; background-color: #eff6ff; }
-        .progress-bar { transition: width 0.4s ease; }
-        .hidden { display: none; }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Durasil - Suplemento natural concentrado para apoio ao metabolismo e aumento da energia diária. Saiba mais no site oficial.">
+  <meta name="robots" content="index, follow">
+  <title>Durasil | Fórmula Natural Avançada e Vitalidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #053594;
+      --primary-dark: #032469;
+      --secondary: #0f172a;
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --bg-light: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border-color: #e2e8f0;
+      --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 10px 25px -5px rgba(5, 53, 148, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 20px 30px -10px rgba(5, 53, 148, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      background-color: var(--secondary);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar span {
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 0;
+      text-align: center;
+    }
+
+    .logo {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--secondary);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .hero-section {
+      padding: 40px 0 60px;
+    }
+
+    .badge-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #dbeafe;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .main-headline {
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: var(--secondary);
+      line-height: 1.25;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    @media (min-width: 768px) {
+      .main-headline {
+        font-size: 2.85rem;
+      }
+    }
+
+    .sub-headline {
+      font-size: 1.125rem;
+      color: var(--text-muted);
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+      font-weight: 400;
+    }
+
+    .presell-card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    @media (min-width: 768px) {
+      .presell-card {
+        flex-direction: row;
+        align-items: center;
+        padding: 40px;
+      }
+    }
+
+    .product-image-container {
+      flex: 1;
+      text-align: center;
+      position: relative;
+    }
+
+    .product-image {
+      max-width: 100%;
+      height: auto;
+      max-height: 340px;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 25px rgba(0,0,0,0.15));
+      transition: transform 0.3s ease;
+    }
+
+    .product-image:hover {
+      transform: scale(1.03);
+    }
+
+    .product-details {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .rating-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #d97706;
+    }
+
+    .stars {
+      letter-spacing: 2px;
+    }
+
+    .rating-text {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      font-weight: 400;
+    }
+
+    .benefit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .benefit-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      background-color: #dcfce7;
+      color: var(--accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* CTA Button Pulse Effect */
+    @keyframes pulse-animation {
+      0% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.6);
+      }
+      70% {
+        transform: scale(1.03);
+        box-shadow: 0 0 0 16px rgba(16, 185, 129, 0);
+      }
+      100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+      }
+    }
+
+    .cta-container {
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 18px 28px;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+      transition: background-color 0.2s ease;
+      animation: pulse-animation 2s infinite;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-cta:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .cta-disclaimer {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+
+    @media (min-width: 640px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .trust-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .trust-icon {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .trust-title {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    .trust-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .footer {
+      background-color: var(--secondary);
+      color: #94a3b8;
+      padding: 40px 0;
+      font-size: 0.825rem;
+      margin-top: 60px;
+      border-top: 1px solid #1e293b;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-disclaimer {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
 </head>
-<body class="p-4 md:p-8">
+<body>
 
-    <div class="quiz-container bg-white rounded-2xl shadow-xl overflow-hidden">
-        
-        <!-- Header / Progress Bar -->
-        <div id="quiz-header" class="hidden">
-            <div class="bg-gray-100 h-2 w-full">
-                <div id="progress" class="bg-blue-600 h-2 progress-bar" style="width: 0%"></div>
-            </div>
-            <p class="text-center text-xs text-gray-500 mt-2 font-medium uppercase tracking-wider">Avaliação de Perfil Fisiológico</p>
-        </div>
+  <div class="top-bar">
+    🚀 <span>ATENÇÃO:</span> Estoque com desconto promocional por tempo limitado.
+  </div>
 
-        <!-- Tela 1: Introdução (Safe for Ads) -->
-        <div id="step-0" class="p-8 text-center">
-            <div class="mb-6 inline-block p-3 bg-blue-50 rounded-full">
-                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                </svg>
-            </div>
-            <h1 class="text-2xl md:text-3xl font-bold text-gray-800 mb-4">Descubra seu Índice de Vitalidade e Performance</h1>
-            <p class="text-gray-600 mb-8 leading-relaxed">Responda a estas 6 perguntas rápidas para identificar como seus níveis de energia e metabolismo estão impactando sua autoconfiança e bem-estar diário.</p>
-            <button onclick="nextStep()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-xl shadow-lg transform active:scale-95 transition-all">
-                INICIAR AVALIAÇÃO GRATUITA
-            </button>
-            <p class="mt-4 text-xs text-gray-400">🔒 Avaliação anônima e segura</p>
-        </div>
+  <header class="header">
+    <div class="container">
+      <a href="https://ev.braip.com/campanhas/cpa/cam91n0xp" class="logo">
+        DURA<span>SIL</span>
+      </a>
+    </div>
+  </header>
 
-        <!-- Perguntas (Pain & Gain) -->
-        <div id="quiz-content" class="p-8 hidden">
-            <!-- As perguntas serão inseridas via JavaScript -->
-            <div id="question-container"></div>
-        </div>
-
-        <!-- Tela de Carregamento (Transição) -->
-        <div id="loading-screen" class="p-12 text-center hidden">
-            <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-600 mx-auto mb-6"></div>
-            <h2 class="text-xl font-bold text-gray-800">Analisando suas respostas...</h2>
-            <p class="text-gray-500 mt-2">Cruzando dados com perfis de referência masculina.</p>
-        </div>
-
-        <!-- Tela Final: Resultado e CTA -->
-        <div id="result-step" class="p-8 hidden">
-            <div class="bg-green-50 border-l-4 border-green-500 p-4 mb-6">
-                <p class="text-green-800 font-bold">Análise Concluída!</p>
-            </div>
-            <h2 class="text-2xl font-bold text-gray-800 mb-4">Resultado: Nível de Vitalidade com Necessidade de Atenção</h2>
-            <p class="text-gray-600 mb-6">Identificamos que seu organismo apresenta sinais de fadiga metabólica e queda natural de desempenho. Isso explica a sensação de falta de vigor e autoconfiança que você relatou.</p>
-            
-            <div class="bg-gray-50 p-6 rounded-xl mb-8">
-                <h3 class="font-bold text-blue-900 mb-2">Recomendação Profissional:</h3>
-                <p class="text-sm text-gray-700 leading-relaxed italic">"Para perfis como o seu, a suplementação avançada com nutrientes precursores de vitalidade é a forma mais eficaz de recuperar a energia de anos atrás e maximizar o desempenho físico de forma segura."</p>
-            </div>
-
-            <a href="https://app.monetizze.com.br/r/BZB1889460" target="_blank" class="block w-full bg-orange-500 hover:bg-orange-600 text-white text-center font-bold py-5 rounded-xl shadow-xl text-xl animate-pulse">
-                CONHECER O DURASIL AGORA
-            </a>
-            <p class="text-center text-xs text-gray-500 mt-4">Página oficial com oferta exclusiva por tempo limitado.</p>
-        </div>
-
+  <main class="container hero-section">
+    <div style="text-align: center;">
+      <div class="badge-tag">
+        ⚡ Tecnologia em Extratos Nobres
+      </div>
+      <h1 class="main-headline">
+        Renove Sua Energia e Apoie Seu Metabolismo Todos os Dias
+      </h1>
+      <p class="sub-headline">
+        Durasil é a fórmula concentrada avançada que combina compostos biodisponíveis para impulsionar sua disposição e rotina diária com máxima eficiência.
+      </p>
     </div>
 
-    <script>
-        const questions = [
-            {
-                q: "Qual a sua faixa etária atual?",
-                options: ["20 - 35 anos", "36 - 45 anos", "46 - 55 anos", "Mais de 55 anos"]
-            },
-            {
-                q: "Como você avalia seu nível de energia ao final de um dia de trabalho?",
-                options: ["Me sinto exausto e sem disposição", "Me sinto cansado, mas ainda funcional", "Tenho energia moderada", "Me sinto muito disposto"]
-            },
-            {
-                q: "Com que frequência você sente que a cobrança e o estresse afetam sua autoconfiança?",
-                options: ["Sempre, sinto muita pressão", "Frequentemente", "Raramente", "Nunca"]
-            },
-            {
-                q: "Qual destes ganhos seria mais importante para você hoje?",
-                options: ["Ter mais vigor e energia física", "Recuperar a performance de 10 anos atrás", "Ter mais foco e disposição mental", "Impressionar minha parceira/parceiro"]
-            },
-            {
-                q: "Você percebe que sua disposição física diminuiu nos últimos tempos?",
-                options: ["Sim, uma queda drástica", "Sim, sinto uma leve diminuição", "Está estável", "Estou melhor do que antes"]
-            },
-            {
-                q: "Se existisse uma solução 100% natural para otimizar sua vitalidade masculina, você estaria disposto a investir no seu bem-estar?",
-                options: ["Sim, busco resultados rápidos", "Sim, se for seguro e eficaz", "Talvez, preciso de mais informações", "Apenas se for recomendado"]
-            }
-        ];
+    <div class="presell-card">
+      <div class="product-image-container">
+        <img src="https://imgur.com/nMXHO0Z.png" alt="Durasil Frasco Oficial" class="product-image" id="product-img">
+      </div>
 
-        let currentStep = 0;
+      <div class="product-details">
+        <div class="rating-box">
+          <span class="stars">★★★★★</span>
+          <span>4.9 / 5.0</span>
+          <span class="rating-text">(+1.400 clientes satisfeitos)</span>
+        </div>
 
-        function nextStep() {
-            const currentDiv = document.getElementById(`step-${currentStep}`);
-            if (currentDiv) currentDiv.classList.add('hidden');
+        <ul class="benefit-list">
+          <li class="benefit-item">
+            <span class="check-icon">✓</span>
+            <span><strong>Aceleração Metabólica Natural:</strong> Ingredientes selecionados de alta pureza.</span>
+          </li>
+          <li class="benefit-item">
+            <span class="check-icon">✓</span>
+            <span><strong>Energia Constante:</strong> Disposição renovada para o seu dia sem sobressaltos.</span>
+          </li>
+          <li class="benefit-item">
+            <span class="check-icon">✓</span>
+            <span><strong>Extratos Nobres Biodisponíveis:</strong> Rápida absorção pelo organismo.</span>
+          </li>
+          <li class="benefit-item">
+            <span class="check-icon">✓</span>
+            <span><strong>Fórmula 100% Segura:</strong> Desenvolvido com padrão rigoroso de qualidade.</span>
+          </li>
+        </ul>
 
-            if (currentStep === 0) {
-                document.getElementById('quiz-header').classList.remove('hidden');
-                document.getElementById('quiz-content').classList.remove('hidden');
-            }
+        <div class="cta-container">
+          <a href="https://ev.braip.com/campanhas/cpa/cam91n0xp" class="btn-cta" id="main-cta">
+            Acessar o Site Oficial
+          </a>
+          <p class="cta-disclaimer">
+            🔒 Você será direcionado para a página oficial com certificado de segurança SSL.
+          </p>
+        </div>
+      </div>
+    </div>
 
-            if (currentStep < questions.length) {
-                renderQuestion(currentStep);
-                updateProgress();
-                currentStep++;
-            } else {
-                showLoading();
-            }
-        }
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">🛡️</div>
+        <div class="trust-title">Compra Segura</div>
+        <div class="trust-desc">Ambiente 100% criptografado</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">📦</div>
+        <div class="trust-title">Envio Discreto</div>
+        <div class="trust-desc">Embalagem neutra e rápida</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">✨</div>
+        <div class="trust-title">Garantia de Origem</div>
+        <div class="trust-desc">Produto 100% Original</div>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">🌿</div>
+        <div class="trust-title">Fórmula Natural</div>
+        <div class="trust-desc">Sem efeitos nocivos</div>
+      </div>
+    </div>
+  </main>
 
-        function renderQuestion(index) {
-            const container = document.getElementById('question-container');
-            const data = questions[index];
-            
-            container.innerHTML = `
-                <h3 class="text-xl font-bold text-gray-800 mb-6">${data.q}</h3>
-                <div class="space-y-3">
-                    ${data.options.map(opt => `
-                        <div onclick="nextStep()" class="option-card p-4 rounded-lg border-2 border-gray-100 bg-white shadow-sm hover:shadow-md">
-                            <span class="text-gray-700 font-medium">${opt}</span>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-        }
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-links">
+        <a href="https://ev.braip.com/campanhas/cpa/cam91n0xp">Site Oficial</a>
+        <a href="#">Termos de Uso</a>
+        <a href="#">Política de Privacidade</a>
+      </div>
+      <div class="footer-disclaimer">
+        <p>Este site não faz parte do Google ou Meta Ads. Além disso, este site NÃO é endossado pelo Google de nenhuma forma. Google é uma marca registrada de suas respectivas empresas.</p>
+        <p style="margin-top: 10px;"><strong>Aviso legal:</strong> As informações apresentadas nesta página têm caráter meramente informativo e educacional. O Durasil é um suplemento alimentar e não substitui diagnósticos médicos ou tratamentos recomendados por profissionais da saúde. Os resultados podem variar de pessoa para pessoa.</p>
+        <p style="margin-top: 16px;">&copy; <span id="year"></span> Durasil. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
 
-        function updateProgress() {
-            const percent = ((currentStep) / questions.length) * 100;
-            document.getElementById('progress').style.width = percent + '%';
-        }
-
-        function showLoading() {
-            document.getElementById('quiz-header').classList.add('hidden');
-            document.getElementById('quiz-content').classList.add('hidden');
-            document.getElementById('loading-screen').classList.remove('hidden');
-            
-            setTimeout(() => {
-                document.getElementById('loading-screen').classList.add('hidden');
-                document.getElementById('result-step').classList.remove('hidden');
-            }, 2500);
-        }
-    </script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
